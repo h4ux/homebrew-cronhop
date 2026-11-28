@@ -12,4 +12,12 @@ Keep it running (macOS: menu bar app at login; Linux: background scheduler):
 brew services start cronhop
 ```
 
-The formula updates itself from cronhop's releases every 6 hours (see `.github/workflows/update.yml`). To update it right away: run the `update` workflow, or `./update.sh` locally.
+Or the Mac app (Cronhop.app, in Applications and Spotlight; the `cronhop` command comes with it):
+
+```sh
+brew install --cask h4ux/cronhop/cronhop-app
+```
+
+Use one or the other, not both. The app is signed ad hoc (not notarized), so the cask clears the download quarantine for you.
+
+The formula and cask update themselves from cronhop's releases every 6 hours (see `.github/workflows/update.yml`). To update it right away: run the `update` workflow, or `./update.sh` locally.

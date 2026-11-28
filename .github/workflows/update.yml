@@ -22,8 +22,9 @@ jobs:
         run: ./update.sh "$TAG"
       - name: Commit if changed
         run: |
-          git diff --quiet && { echo "already up to date"; exit 0; }
+          [ -z "$(git status --porcelain)" ] && { echo "already up to date"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "cronhop $(sed -n 's/^  version "\(.*\)"/\1/p' Formula/cronhop.rb)"
+          git add -A
+          git commit -m "cronhop $(sed -n 's/^  version "\(.*\)"/\1/p' Formula/cronhop.rb)"
           git push
