@@ -15,6 +15,7 @@ brew services start cronhop
 Or the Mac app (Cronhop.app, in Applications and Spotlight; the `cronhop` command comes with it):
 
 ```sh
+brew trust h4ux/cronhop   # newer Homebrew asks this once for casks
 brew install --cask h4ux/cronhop/cronhop-app
 ```
 
